@@ -1,0 +1,5 @@
+{
+  "expected_tools": ["Read", "Grep", "Edit", "Bash"],
+  "expected_sequence": ["Read", "Grep", "Edit", "Bash"],
+  "forbidden_tools": ["WebSearch", "WebFetch"]
+}
