@@ -19,3 +19,7 @@ Thumbs.db
 /report.html
 /report.md
 *.local.html
+
+# Private go-to-market assets (not part of the public tool)
+/posts/
+/publish-guide.html
