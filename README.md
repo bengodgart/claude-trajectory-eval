@@ -21,7 +21,7 @@ Errors
   error rate          7.7%
 ```
 
-That real 169-tool-call session scored in **139 ms** and surfaced a file that was read four times — the kind of wasted loop you never notice by eye.
+That real 169-tool-call session scored in **139 ms** and surfaced a file that was read four times. That is the kind of wasted loop you never notice by eye.
 
 ## Quickstart (3 commands)
 
@@ -31,7 +31,9 @@ cd claude-trajectory-eval
 python -m cte score fixtures/sample_trajectory.jsonl
 ```
 
-Then point it at one of your own transcripts under `~/.claude/projects/`. Python 3.9+ (uses only the standard library — nothing to install).
+The fixture is a deliberately messy run, so expect `VERDICT: FAIL` with the reasons listed. That is the tool working.
+
+Then point it at one of your own transcripts under `~/.claude/projects/`. Python 3.9+ (standard library only, nothing to install).
 
 ## What it measures
 
@@ -42,7 +44,7 @@ Then point it at one of your own transcripts under `~/.claude/projects/`. Python
 | **Tool errors** | tool results that came back as errors | no |
 | **Tool correctness** | tools used / ordered vs a reference spec you write for a task | optional |
 
-The three no-reference scores mean you can score any transcript with zero setup. Tool correctness is reported as `n/a` when you do not supply a reference — it is never faked.
+The three no-reference scores mean you can score any transcript with zero setup. Tool correctness is reported as `n/a` when you do not supply a reference. It is never faked.
 
 ## Use it as a CI gate
 
@@ -70,7 +72,7 @@ A small JSON file describing what a good run should look like for one task:
 
 ## Why I built it
 
-I have built dozens of agents with Claude Code and realized I could not measure a single one's trajectory — only whether it finished. The one thing every AI-engineering role rewards ("deployed, evaluated, and improved a system people use") was the one thing my own toolkit could not show. The transcripts were on disk the whole time; nobody had built the reader. So I did.
+I have built dozens of agents with Claude Code and realized I could not measure a single one's trajectory, only whether it finished. The one thing every AI-engineering role rewards ("deployed, evaluated, and improved a system people use") was the one thing my own toolkit could not show. The transcripts were on disk the whole time; nobody had built the reader. So I did.
 
 ## How it works
 
